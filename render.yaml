@@ -1,0 +1,23 @@
+services:
+  - type: worker
+    name: asiq-gamer-shop-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: BHARATPE_UPI_ID
+        sync: false
+      - key: SUPPORT_USERNAME
+        sync: false
+      - key: STORE_NAME
+        value: ASIQ GAMER SHOP
+      - key: DB_PATH
+        value: /var/data/shop.sqlite3
+    disk:
+      name: asiq-shop-data
+      mountPath: /var/data
+      sizeGB: 1
